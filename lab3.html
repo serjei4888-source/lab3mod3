@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+</head>
+
+<body>
+    <script>
+        //ЗАДАНИЕ 1
+        const studentTable = {
+            "surname": "Lion",
+            "name": "Sergey",
+            "marks": [
+                {
+                    "subject": "Math",
+                    "mark": "5"
+                },
+                {
+                    "subject": "Russian",
+                    "mark": "4"
+                },
+                {
+                    "subject": "Biology",
+                    "mark": "3"
+                },
+                {
+                    "subject": "Chemistry",
+                    "mark": "4"
+                }
+            ]
+        }
+        function printStudentInfo(student) {
+            console.log(`Student: ${student.surname} ${student.name}`)
+            student.marks.forEach((element, ind) => {
+                console.log(` ${ind}: ${element.subject} - ${element.mark}`)
+            });
+
+        }
+        console.log(printStudentInfo(studentTable));
+        //ЗАДАНИЕ 2
+
+        class Mark {
+            constructor(subject, mark) {
+                this.subject = subject;
+                this.mark = mark;
+            }
+        }
+        class Student {
+            constructor(surname, name, marks) {
+                this.surname = surname;
+                this.name = name;
+                this.marks = marks;
+            }
+
+            getAverageMark = function () {
+                if (this.marks.length === 0) {
+                    return 0;
+                }
+                const sum = this.marks.reduce((total, markObj) => total + markObj.mark, 0)
+                return sum / this.marks.length;
+                console.log(sum / this.marks.length);
+            }
+        }
+        //ЗАДАНИЕ 3
+        const studentClassEntity = new Student("Sidorov", "Vasya", [])
+        studentClassEntity.marks.push(new Mark("Geography", 5))
+        studentClassEntity.marks.push(new Mark("Economy", 3))
+        studentClassEntity.marks.push(new Mark("Physics", 5))
+        studentClassEntity.marks.push(new Mark("German", 5))
+
+        console.log(studentClassEntity.getAverageMark());
+        //ЗАДАНИЕ 4
+
+        Student.prototype.getMarksBySubject = function (subject) {
+            return this.marks.filter(markObj => markObj.subject === subject);
+        }
+        console.log(studentClassEntity.getMarksBySubject("Physics"));
+        //ЗАДАНИЕ 5
+        Student.prototype.addMark = function (subject, mark) {
+            this.marks.push(new Mark(subject, mark))
+        }
+        console.log(studentClassEntity.addMark("phisics, 2"));
+        console.log(studentClassEntity.getMarksBySubject("physics"));
+        //ЗАДАНИЕ 6
+        Student.prototype.deleteMarkbySubject = function (subject) {
+            this.marks = this.marks.filter(elem => elem.subject !== subject)
+        }
+        console.log(studentClassEntity.deleteMarkSubject("Physics"));
+        console.log(printStudentInfo(studentClassEntity));
+
+
+    </script>
+</body>
+
+</html>
