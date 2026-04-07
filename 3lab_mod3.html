@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        {{message}}
+        <input v-model="name" placeholder="Имя">
+        <input v-model="surname" placeholder="Фамилия">
+        <select v-model="gender">
+            <option value="male">male</option>
+            <option value="female">female</option>
+        </select>
+        <input :type="showPassword ? 'text' : 'password'" v-model="password" placeholder="Пароль">
+        <input :type="showPassword ? 'text' : 'password'" v-model="ConfirmPassword" placeholder="Подтвердите Пароль">
+        <button :disabled="password !== ConfirmPassword"
+            @click="console.log(name, surname, gender, password)">"Зарегистрироваться"</button>
+        <button @mousedown="showPassword =true" @mouseup="showPassword =false"></button>
+        <p>Пользователь: {{name}} {{surname}}. {{gender === 'male'? "Мужского" : "Женского"}}</p>
+    </div>
+    <script>
+        const { createApp, ref } = Vue;
+        createApp({
+            setup() {
+                const name = ref('')
+                const surname = ref('')
+                const gender = ref('male')
+                const password = ref('')
+                const ConfirmPassword = ref('')
+                const showPassword = ref(false)
+
+
+                return {
+                    name,
+                    surname,
+                    gender,
+                    password,
+                    ConfirmPassword,
+                    showPassword
+                }
+            }
+
+
+        }).mount('#app')
+    </script>
+</body>
+
+</html>
